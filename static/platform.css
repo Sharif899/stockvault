@@ -1,0 +1,86 @@
+.svp {
+  --svp-bg: #f7f9fc;
+  --svp-card: #ffffff;
+  --svp-text: #17233b;
+  --svp-muted: #5b6b82;
+  --svp-line: #dbe4ef;
+  --svp-accent: #1457d9;
+  --svp-accent-soft: #e8f0fe;
+  --svp-good: #137333;
+  --svp-warn: #b06000;
+  background: var(--svp-bg);
+  color: var(--svp-text);
+  font-family: Inter, system-ui, sans-serif;
+  padding: 20px;
+  border-radius: 16px;
+}
+.svp h2 { margin: 0 0 4px; font-size: 22px; }
+.svp h3 { margin: 0 0 10px; font-size: 16px; }
+.svp p { margin: 0; color: var(--svp-muted); }
+.svp .svp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.svp .svp-card {
+  background: var(--svp-card);
+  border: 1px solid var(--svp-line);
+  border-radius: 14px;
+  padding: 14px;
+}
+.svp .svp-count { font-size: 28px; font-weight: 700; line-height: 1.1; }
+.svp .svp-label { color: var(--svp-muted); font-size: 13px; margin-top: 4px; }
+.svp .svp-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.svp ul { list-style: none; margin: 0; padding: 0; }
+.svp li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--svp-line);
+}
+.svp li:first-child { border-top: 0; }
+.svp .svp-meta { color: var(--svp-muted); font-size: 12px; }
+.svp .svp-search { display: flex; gap: 8px; margin: 14px 0; }
+.svp input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--svp-line);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--svp-text);
+  font: inherit;
+}
+.svp button {
+  padding: 9px 14px;
+  border: 1px solid var(--svp-accent);
+  border-radius: 10px;
+  background: var(--svp-accent);
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+.svp button.svp-quiet {
+  background: var(--svp-accent-soft);
+  color: var(--svp-accent);
+  border-color: var(--svp-line);
+  padding: 5px 10px;
+  font-size: 13px;
+}
+.svp button:focus-visible, .svp input:focus-visible {
+  outline: 3px solid var(--svp-accent-soft);
+  outline-offset: 2px;
+}
+.svp .svp-error { color: #b3261e; }
+.svp .svp-good { color: var(--svp-good); }
+.svp .svp-warn { color: var(--svp-warn); }
+@media (max-width: 560px) {
+  .svp { padding: 14px; }
+  .svp .svp-search { flex-direction: column; }
+}

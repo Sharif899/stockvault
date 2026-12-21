@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stockvault"
+version = "2.0.0"
+description = "Every unit accounted for. Inventory, orders, payments and audit proof."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Sherif Olabode"}]
+dependencies = []
+
+[project.scripts]
+stockvault = "stockvault.cli:main"
+
+[tool.setuptools]
+packages = ["stockvault"]

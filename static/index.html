@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockVault</title>
+<meta name="description" content="Every unit accounted for. Inventory, orders, payments and audit proof for shops, pharmacies, clinics and warehouses.">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/platform.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">S</span><div><strong>StockVault</strong><small>Every unit accounted for</small></div></div>
+  <div id="sessionBox" class="session"></div>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Inventory and money operations</p>
+      <h1>Know what you have. Prove where it went.</h1>
+      <p class="lead">Warehouses, batches with expiry, purchase orders, sales reservations, payments, stocktakes and a tamper evident audit trail. Built for shops, pharmacies, clinics, food stores and distributors.</p>
+      <div class="actions">
+        <button id="demoBtn" class="primary">Open live demo</button>
+        <a class="button" href="#workspace">See workspace</a>
+      </div>
+      <p class="note">Demo data is invented. Your real organisation stays separate with role based access.</p>
+    </div>
+    <img src="/cover.webp" alt="StockVault premium 3D warehouse vault cover">
+  </section>
+
+  <section class="cards" aria-label="Platform proof">
+    <article><strong>Immutable ledger</strong><p>Every stock movement is recorded once and cannot be edited or deleted.</p></article>
+    <article><strong>Expiry first picking</strong><p>Sales reserve the earliest expiry batch first and skip expired stock.</p></article>
+    <article><strong>No overselling</strong><p>Reservations and database transactions protect the last unit under load.</p></article>
+    <article><strong>Money reconciled</strong><p>Order totals, tax, discounts, payments, balances and margin in exact cents.</p></article>
+    <article><strong>Finance</strong><p>Double entry journals, supplier bills, bank reconciliation, tax, budgets and statements.</p></article>
+    <article><strong>Procurement</strong><p>Requisitions, supplier quotes, contracts, inspection, landed cost and three way match.</p></article>
+    <article><strong>Sales operations</strong><p>Quotes, price lists, promotions, credit control, returns, recurring orders and commissions.</p></article>
+    <article><strong>Warehouse execution</strong><p>Bins, putaway, picking waves, packing, shipments, serials, kits, holds and recalls.</p></article>
+    <article><strong>Analytics</strong><p>Forecasts, safety stock, reorder planning, margin scenarios, alerts and saved reports.</p></article>
+    <article><strong>Platform operations</strong><p>Approvals, tasks, documents, imports, backups, data quality and global search.</p></article>
+  </section>
+
+  <section id="workspace" class="panel">
+    <div class="panelHead">
+      <div><h2>Workspace</h2><p id="status">Sign in or open the demo to load live data.</p></div>
+      <button id="refreshBtn">Refresh</button>
+    </div>
+    <div id="kpis" class="kpis"></div>
+    <div class="grid">
+      <div>
+        <h3>Stock position</h3>
+        <div class="tableWrap"><table><thead><tr><th>Product</th><th>On hand</th><th>Reserved</th><th>Available</th><th>Value</th></tr></thead><tbody id="stockBody"><tr><td colspan="5">No data loaded yet.</td></tr></tbody></table></div>
+      </div>
+      <div>
+        <h3>Alerts</h3>
+        <ul id="alerts" class="alerts"><li>No alerts loaded yet.</li></ul>
+        <h3>Sales orders</h3>
+        <div class="tableWrap"><table><thead><tr><th>Order</th><th>Status</th><th>Total</th><th>Paid</th></tr></thead><tbody id="salesBody"><tr><td colspan="4">No data loaded yet.</td></tr></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Platform operations workspace">
+    <div id="platformWorkspace"><h2>Platform operations</h2><p>Sign in or open the demo to load approvals, tasks, notifications and search.</p></div>
+  </section>
+
+  <section class="panel">
+    <h2>Create your organisation</h2>
+    <form id="registerForm" class="form">
+      <label>Organisation<input name="org_name" required placeholder="Your business name"></label>
+      <label>Your name<input name="name" required placeholder="Full name"></label>
+      <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+      <label>Password<input name="password" type="password" required minlength="10" placeholder="At least 10 characters"></label>
+      <button class="primary" type="submit">Create workspace</button>
+    </form>
+    <form id="loginForm" class="form">
+      <label>Email<input name="email" type="email" required></label>
+      <label>Password<input name="password" type="password" required></label>
+      <button type="submit">Sign in</button>
+    </form>
+  </section>
+</main>
+<footer>StockVault open source. Stock truth comes from recorded movements. Always verify physical stock and expiry before dispensing or selling.</footer>
+<script src="/platform.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
