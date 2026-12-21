@@ -96,3 +96,14 @@ Good first issues are welcome. Read CONTRIBUTING.md, keep money in integer cents
 ## Licence
 
 MIT. See LICENSE.
+
+## Star And Contribute
+
+StockVault is open source inventory, orders, payments and audit proof for shops, pharmacies, clinics and warehouses. It carries 22438 production lines and 307 tests. If it helps your business or your learning, star the repo so other builders and operators can find it.
+
+New contributors can start with a scoped issue labelled `good first issue`. Comment on the issue first so work is not duplicated.
+
+## Paid Setup Help
+
+I offer paid StockVault setup, data import help and staff training. Contact sherifolabode@gmail.com with your shop type, current stock process and timeline. The open source core stays free.
+
