@@ -1,0 +1,3 @@
+sku,barcode,name,category,unit,cost_cents,price_cents,reorder_level
+DEMO101,00001234,"Practice Notebook, Blue",Stationery,pack,325,599,8
+DEMO102,00001235,Sample Pencil,Stationery,box,120,250,3
