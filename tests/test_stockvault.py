@@ -39,6 +39,7 @@ class StockVaultTests(unittest.TestCase):
         _, self.customer, _ = self.c.call("POST", "/api/customers", {"name": "Customer"})
         _, self.product, _ = self.c.call("POST", "/api/products", {"sku": "MED1", "name": "Medicine", "cost_cents": 500, "price_cents": 900, "reorder_level": 5, "track_expiry": True})
     def tearDown(self):
+        self.app.db.connect().close()
         self.tmp.cleanup()
     def receive(self, qty=100, lot="L1", expiry="2030-01-01"):
         status, data, _ = self.c.call("POST", "/api/stock/receive", {"product_id": self.product["id"], "warehouse_id": self.warehouse["id"], "qty": qty, "lot": lot, "expiry_date": expiry})
@@ -155,6 +156,23 @@ class StockVaultTests(unittest.TestCase):
         outbox = self.app.db.query("SELECT * FROM outbox WHERE event='stock.received'")
         self.assertEqual(len(outbox), 1)
         self.assertEqual(self.c.call("POST", "/api/webhooks", {"url": "https://127.0.0.1/hook"})[0], 422)
+    def test_invented_supplier_csv(self):
+        path = os.path.join(os.path.dirname(__file__), "fixtures", "invented_supplier.csv")
+        with open(path, encoding="utf-8", newline="") as fixture:
+            payload = {"csv": fixture.read()}
+
+        status, result, _ = self.c.call("POST", "/api/import/products", payload)
+        self.assertEqual(status, 200)
+        self.assertEqual(result, {"created": 2, "updated": 0, "errors": []})
+
+        products = {p["sku"]: p for p in self.c.call("GET", "/api/products")[1]["items"]}
+        notebook = products["DEMO101"]
+        self.assertEqual(notebook["name"], "Practice Notebook, Blue")
+        self.assertEqual(notebook["barcode"], "00001234")
+        self.assertEqual((notebook["cost_cents"], notebook["price_cents"]), (325, 599))
+        self.assertEqual(products["DEMO102"]["unit"], "box")
+        self.assertEqual(products["DEMO102"]["reorder_level"], 3)
+
     def test_csv_import_reports(self):
         result = self.c.call("POST", "/api/import/products", {"csv": "sku,name,cost_cents,price_cents,reorder_level\nA1,Apple,100,150,2\nMED1,Medicine Updated,550,950,6\n"})[1]
         self.assertEqual((result["created"], result["updated"]), (1, 1))
