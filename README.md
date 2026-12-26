@@ -1,8 +1,12 @@
 # StockVault
 
+[![CI](https://github.com/Sharif899/stockvault/actions/workflows/ci.yml/badge.svg)](https://github.com/Sharif899/stockvault/actions/workflows/ci.yml)
+
 ![StockVault cover](media/cover.webp)
 
 Every unit accounted for.
+
+**Proof:** 22,438 production lines. 307 tests passing. Release v2.0.0. Run it locally to open the light dashboard and the invented live demo.
 
 StockVault is a heavy open source inventory and money operations platform for shops, pharmacies, clinics, food stores, warehouses and distributors. It tracks what arrived, where it sits, which batch expires first, what was reserved, what shipped, what was paid and who changed anything.
 
@@ -99,7 +103,7 @@ MIT. See LICENSE.
 
 ## Star And Contribute
 
-StockVault is open source inventory, orders, payments and audit proof for shops, pharmacies, clinics and warehouses. It carries 22438 production lines and 307 tests. If it helps your business or your learning, star the repo so other builders and operators can find it.
+StockVault is open source inventory, orders, payments and audit proof for shops, pharmacies, clinics and warehouses. It carries 22,438 production lines and 307 tests. If it helps your business or your learning, star the repo so other builders and operators can find it.
 
 New contributors can start with a scoped issue labelled `good first issue`. Comment on the issue first so work is not duplicated.
 
